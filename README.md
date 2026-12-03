@@ -70,3 +70,7 @@ The framework spawns Tokio tasks and awaits them inside requests, so the Worker 
 - No `public/` static-file fallback (use Workers Static Assets), no SSE keep-alive, no TCP server
 
 Native builds of the patched framework still compile (`cargo check`).
+
+## License
+
+MIT. Laravel for Rust is MIT as well; `patches/wasm32.patch` is a patch to it.
