@@ -1,0 +1,16 @@
+{% extends "demo::layout" %}
+
+{% block content %}
+<h1>Laravel Rust, on Cloudflare Workers</h1>
+<p class="muted">Laravel for Rust {{ version }}, compiled to <code>{{ arch }}</code> and served by workers-rs.</p>
+
+<p>Try these routes:</p>
+<ul>
+    <li><a href="/greeting"><code>GET /greeting</code></a>, the routing docs' first example</li>
+    <li><a href="/hello/Taylor"><code>GET /hello/{name}</code></a>, a route parameter rendered in a view</li>
+    <li><a href="/guestbook"><code>GET /guestbook</code></a>, a form and a table on Cloudflare D1, reset every hour by a cron trigger</li>
+    <li><a href="/api/version"><code>GET /api/version</code></a>, JSON from an API route</li>
+    <li><code>POST /api/greetings</code> with <code>{"name": "Taylor"}</code>, validated input</li>
+    <li><a href="/up"><code>GET /up</code></a>, the health route</li>
+</ul>
+{% endblock %}

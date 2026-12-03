@@ -1,0 +1,46 @@
+{% extends "demo::layout" %}
+
+{% block title %}Guestbook{% endblock %}
+
+{% block content %}
+<h1>Guestbook</h1>
+<p class="muted">A Laravel form (CSRF, validation, old input) writing to Cloudflare D1. A cron trigger wipes the table and puts the sample entries back every hour.</p>
+
+{% if session("status") %}
+<p class="status">{{ session("status") }}</p>
+{% endif %}
+
+<form method="post" action="/guestbook">
+    {{ csrf_field() }}
+    <label>
+        Name
+        <input name="name" value="{{ old("name") }}" maxlength="40" autocomplete="off">
+    </label>
+    {% if error("name") %}<p class="error">{{ error("name") }}</p>{% endif %}
+    <label>
+        Message
+        <textarea name="message" rows="3" maxlength="280">{{ old("message") }}</textarea>
+    </label>
+    {% if error("message") %}<p class="error">{{ error("message") }}</p>{% endif %}
+    <button type="submit">Sign the guestbook</button>
+</form>
+
+<table>
+    <thead>
+        <tr><th>#</th><th>Name</th><th>Message</th><th>Signed</th></tr>
+    </thead>
+    <tbody>
+    {% for entry in entries %}
+        <tr>
+            <td class="muted">{{ entry.id }}</td>
+            <td>{{ entry.name }}</td>
+            <td>{{ entry.message }}</td>
+            <td class="muted" title="{{ entry.created_at }}">{{ entry.created_at | for_humans }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" class="muted">No entries yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p class="muted">The newest {{ limit }} entries. <a href="/">Back</a></p>
+{% endblock %}

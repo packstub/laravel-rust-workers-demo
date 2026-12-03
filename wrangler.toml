@@ -1,0 +1,26 @@
+name = "laravel-rust-workers-demo"
+main = "build/index.js"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "worker-build --release"
+
+[vars]
+APP_NAME = "Laravel Rust on Workers"
+APP_ENV = "production"
+APP_DEBUG = "false"
+# Laravel answers only requests for this host (its TrustHosts middleware); change it for a custom domain.
+APP_URL = "https://laravel-rust-workers-demo.xlite.workers.dev"
+# APP_KEY is a secret: `npx wrangler secret put APP_KEY` (locally it comes from .dev.vars).
+
+# The guestbook's table. Create it with `npx wrangler d1 create laravel-rust-workers-demo`, put the
+# id here, then `npx wrangler d1 migrations apply DB --remote` (`--local` for `wrangler dev`).
+[[d1_databases]]
+binding = "DB"
+database_name = "laravel-rust-workers-demo"
+database_id = "a491f6a5-0156-4e42-94a6-e0a34c4b31e5"
+migrations_dir = "migrations"
+
+# Every hour, on the hour: wipe the guestbook and reseed it (src/worker.rs, `scheduled`).
+[triggers]
+crons = ["0 * * * *"]
