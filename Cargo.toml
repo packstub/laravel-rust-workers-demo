@@ -31,31 +31,28 @@ lto = true
 codegen-units = 1
 strip = true
 
+# Laravel for Rust 0.1.5 patched for wasm32, and the two third-party crates it needs patched:
+# the `wasm32` branch of packstub/rust-framework.
 [patch.crates-io]
-laravel-rust = { path = "vendor/laravel-rust-0.1.5" }
-laravel-rust-cache = { path = "vendor/laravel-rust-cache-0.1.5" }
-laravel-rust-client = { path = "vendor/laravel-rust-client-0.1.5" }
-laravel-rust-console = { path = "vendor/laravel-rust-console-0.1.5" }
-laravel-rust-core = { path = "vendor/laravel-rust-core-0.1.5" }
-laravel-rust-database = { path = "vendor/laravel-rust-database-0.1.5" }
-laravel-rust-database-macros = { path = "vendor/laravel-rust-database-macros-0.1.5" }
-laravel-rust-events = { path = "vendor/laravel-rust-events-0.1.5" }
-laravel-rust-feature = { path = "vendor/laravel-rust-feature-0.1.5" }
-laravel-rust-http = { path = "vendor/laravel-rust-http-0.1.5" }
-laravel-rust-http-macros = { path = "vendor/laravel-rust-http-macros-0.1.5" }
-laravel-rust-macro-support = { path = "vendor/laravel-rust-macro-support-0.1.5" }
-laravel-rust-macros = { path = "vendor/laravel-rust-macros-0.1.5" }
-laravel-rust-model-macros = { path = "vendor/laravel-rust-model-macros-0.1.5" }
-laravel-rust-notifications = { path = "vendor/laravel-rust-notifications-0.1.5" }
-laravel-rust-queue = { path = "vendor/laravel-rust-queue-0.1.5" }
-laravel-rust-queue-macros = { path = "vendor/laravel-rust-queue-macros-0.1.5" }
-laravel-rust-redis = { path = "vendor/laravel-rust-redis-0.1.5" }
-laravel-rust-schedule = { path = "vendor/laravel-rust-schedule-0.1.5" }
-laravel-rust-search = { path = "vendor/laravel-rust-search-0.1.5" }
-laravel-rust-validation-macros = { path = "vendor/laravel-rust-validation-macros-0.1.5" }
-laravel-rust-workflow = { path = "vendor/laravel-rust-workflow-0.1.5" }
-inertia-laravel-rust = { path = "vendor/inertia-laravel-rust-0.1.1" }
-inertia-laravel-rust-macros = { path = "vendor/inertia-laravel-rust-macros-0.1.0" }
-laravel-vite-rust = { path = "vendor/laravel-vite-rust-0.1.1" }
-symlink = { path = "vendor/symlink-0.1.0" }
-crossterm = { path = "vendor/crossterm-0.29.0" }
+laravel-rust = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-cache = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-client = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-console = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-core = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-database = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-events = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-feature = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-http = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-notifications = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-queue = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-redis = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-schedule = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-workflow = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-database-macros = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-http-macros = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-macro-support = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-macros = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-queue-macros = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+laravel-rust-validation-macros = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+symlink = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }
+crossterm = { git = "https://github.com/packstub/rust-framework", branch = "wasm32" }

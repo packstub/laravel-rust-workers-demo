@@ -4,7 +4,7 @@ Live: https://laravel-rust-workers-demo.xlite.workers.dev
 
 A small [Laravel for Rust](https://laravel.com/rust) application served by a Cloudflare Worker through [workers-rs](https://github.com/cloudflare/workers-rs).
 
-Laravel for Rust 0.1.5 targets a server: Tokio with its network driver, rustls, a TCP listener, local files. None of that builds for `wasm32-unknown-unknown`, the target workers-rs compiles to. This demo builds a patched copy of the framework for wasm32 and hands each request to the application's axum router (`Application::into_router()`).
+Laravel for Rust 0.1.5 targets a server: Tokio with its network driver, rustls, a TCP listener, local files. None of that builds for `wasm32-unknown-unknown`, the target workers-rs compiles to. This demo builds the framework from [packstub/rust-framework](https://github.com/packstub/rust-framework/tree/wasm32), a fork whose `wasm32` branch is 0.1.5 patched for wasm32, and hands each request to the application's axum router (`Application::into_router()`).
 
 ## What works
 
@@ -26,7 +26,6 @@ You need Rust 1.99+ with the `wasm32-unknown-unknown` target, `worker-build` and
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo install worker-build
-./scripts/vendor.sh            # downloads laravel-rust 0.1.5 from crates.io and patches it into vendor/
 npx wrangler d1 migrations apply DB --local
 printf "APP_KEY=base64:%s\nAPP_URL=http://localhost:8787\n" "$(openssl rand -base64 32)" > .dev.vars
 npx wrangler dev --test-scheduled   # http://localhost:8787
@@ -43,7 +42,7 @@ npx wrangler secret put APP_KEY   # base64:… as above
 npx wrangler deploy
 ```
 
-The release build is about 2.6 MB gzipped, under the Workers Free plan's 3 MB limit.
+The release build is about 2.7 MB gzipped, under the Workers Free plan's 3 MB limit.
 
 ## How it fits together
 
@@ -54,23 +53,25 @@ The release build is about 2.6 MB gzipped, under the Workers Free plan's 3 MB li
 | `src/guestbook.rs` | The guestbook's entries: D1 queries on the Worker, an in-memory list in native builds |
 | `src/http/handlers/guestbook.rs`, `resources/views/guestbook.html` | The page, the form's `Valid<StoreEntry>` input and the redirect with a flash message |
 | `migrations/` | The D1 schema (`wrangler d1 migrations apply`) |
-| `Cargo.toml` | `[patch.crates-io]` points every `laravel-rust*` crate at `vendor/` |
+| `Cargo.toml` | `[patch.crates-io]` takes every `laravel-rust*` crate, crossterm and symlink from the fork's `wasm32` branch |
 | `.cargo/config.toml` | `getrandom`'s JavaScript backend, and `--cfg tokio_unstable` so `tokio::fs` compiles on wasm32 |
-| `scripts/split-wasm-deps.py` | Gives native-only dependencies (tokio `net`, axum's server, rustls, cap-std) a reduced wasm32 table |
-| `patches/wasm32.patch` | The source changes: cfg gates and small stand-ins for wasm32 |
 
 The framework spawns Tokio tasks and awaits them inside requests, so the Worker keeps one current-thread Tokio runtime and runs each request as a task on it, ticking the runtime until the task finishes; when every task is waiting on JavaScript (an outgoing `fetch`), it sleeps 1 ms so the promises settle.
 
-### The patch, in short
+### The fork, in short
+
+The changes are one commit on the [`wasm32` branch](https://github.com/packstub/rust-framework/commits/wasm32), over the `v0.1.5` tag:
+
+- Native-only dependencies (Tokio's `net` and multi-thread runtime, rustls, cap-std, axum's server) in `cfg(not(target_arch = "wasm32"))` tables, with fewer features on wasm32
 
 - `laravel::wasm`: `assert_send` (fetch futures aren't `Send`; a Worker has one thread), `ConnectInfo` (filled from `CF-Connecting-IP`), `system_time()` from `Date.now()` and `Instant` from `web-time` (std's clocks panic on wasm32)
 - HTTP client: reqwest's `fetch` backend, bodies read with `bytes_stream`, no redirect policy or connect timeout
-- Stand-ins that refuse at runtime: the local disk driver, `tokio::process`, crossterm's terminal, `symlink`
+- Stand-ins that refuse at runtime: the local disk driver, `tokio::process`, and in the fork's `wasm/` folder crossterm's terminal and `symlink`
 - No request timeout (`Timeout` middleware): Tokio's timer reads a clock that panics on wasm32, and the Workers platform limits request time itself
 - No `public/` static-file fallback (use Workers Static Assets), no SSE keep-alive, no TCP server
 
-Native builds of the patched framework still compile (`cargo check`).
+On native targets the fork passes the framework's own CI checks: `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features -D warnings`, the library tests and the core, http and validation suites.
 
 ## License
 
-MIT. Laravel for Rust is MIT as well; `patches/wasm32.patch` is a patch to it.
+MIT. Laravel for Rust and the fork are MIT as well.

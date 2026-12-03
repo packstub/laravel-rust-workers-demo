@@ -599,6 +599,7 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 [[package]]
 name = "crossterm"
 version = "0.29.0"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "bitflags",
  "crossterm_winapi",
@@ -1465,6 +1466,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "axum",
@@ -1531,6 +1533,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-cache"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "futures-util",
  "getrandom 0.4.3",
@@ -1550,6 +1553,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-client"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "base64",
  "bytes",
@@ -1574,6 +1578,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-console"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "clap",
  "cliclack",
@@ -1596,6 +1601,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-core"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -1644,6 +1650,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-database"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "base64",
@@ -1671,6 +1678,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-database-macros"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -1681,6 +1689,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-events"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "futures-util",
@@ -1701,6 +1710,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-feature"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "axum",
@@ -1719,6 +1729,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-http"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -1779,6 +1790,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-http-macros"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -1789,6 +1801,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-macro-support"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1798,6 +1811,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-macros"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -1808,6 +1822,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-notifications"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "anyhow",
  "axum",
@@ -1834,6 +1849,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-queue"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "clap",
  "comfy-table",
@@ -1860,6 +1876,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-queue-macros"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -1870,6 +1887,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-redis"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "futures-util",
  "inventory",
@@ -1883,6 +1901,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-schedule"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "bytes",
  "clap",
@@ -1910,6 +1929,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-validation-macros"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "jiff 1.1.0",
  "laravel-rust-macro-support",
@@ -1940,6 +1960,7 @@ dependencies = [
 [[package]]
 name = "laravel-rust-workflow"
 version = "0.1.5"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 dependencies = [
  "axum",
  "clap",
@@ -1967,6 +1988,8 @@ dependencies = [
 [[package]]
 name = "laravel-vite-rust"
 version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "45ab6914d5afe7eb6d2e656ea90f3ff4156bbfba9fc891f3e5009f2fa98540dc"
 dependencies = [
  "serde",
  "serde_json",
@@ -2912,6 +2935,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "symlink"
 version = "0.1.0"
+source = "git+https://github.com/packstub/rust-framework?branch=wasm32#9a2c85cfc5500be416740fce85ff3c56b302d7d2"
 
 [[package]]
 name = "syn"
@@ -3877,19 +3901,3 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-
-[[patch.unused]]
-name = "inertia-laravel-rust"
-version = "0.1.1"
-
-[[patch.unused]]
-name = "inertia-laravel-rust-macros"
-version = "0.1.0"
-
-[[patch.unused]]
-name = "laravel-rust-model-macros"
-version = "0.1.5"
-
-[[patch.unused]]
-name = "laravel-rust-search"
-version = "0.1.5"
