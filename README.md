@@ -4,7 +4,7 @@ Live: https://laravel-rust-workers-demo.xlite.workers.dev
 
 A small [Laravel for Rust](https://laravel.com/rust) application served by a Cloudflare Worker through [workers-rs](https://github.com/cloudflare/workers-rs).
 
-Laravel for Rust 0.1.5 targets a server: Tokio with its network driver, rustls, a TCP listener, local files. None of that builds for `wasm32-unknown-unknown`, the target workers-rs compiles to. This demo builds the framework from [packstub/rust-framework](https://github.com/packstub/rust-framework/tree/wasm32), a fork whose `wasm32` branch is 0.1.5 patched for wasm32, and hands each request to the application's axum router (`Application::into_router()`).
+Laravel for Rust 0.7.0 targets a server: Tokio with its network driver, rustls, a TCP listener, local files. None of that builds for `wasm32-unknown-unknown`, the target workers-rs compiles to. This demo builds the framework from [packstub/rust-framework](https://github.com/packstub/rust-framework/tree/wasm32), a fork whose `wasm32` branch is 0.7.0 patched for wasm32, and hands each request to the application's axum router (`Application::into_router()`).
 
 ## What works
 
@@ -60,14 +60,15 @@ The framework spawns Tokio tasks and awaits them inside requests, so the Worker 
 
 ### The fork, in short
 
-The changes are one commit on the [`wasm32` branch](https://github.com/packstub/rust-framework/commits/wasm32), over the `v0.1.5` tag:
+The [`wasm32` branch](https://github.com/packstub/rust-framework/tree/wasm32) is the `v0.7.0` tag plus these changes ([the diff](https://github.com/laravel/rust-framework/compare/v0.7.0...packstub:rust-framework:wasm32)):
 
 - Native-only dependencies (Tokio's `net` and multi-thread runtime, rustls, cap-std, axum's server) in `cfg(not(target_arch = "wasm32"))` tables, with fewer features on wasm32
 
 - `laravel::wasm`: `assert_send` (fetch futures aren't `Send`; a Worker has one thread), `ConnectInfo` (filled from `CF-Connecting-IP`), `system_time()` from `Date.now()` and `Instant` from `web-time` (std's clocks panic on wasm32)
 - HTTP client: reqwest's `fetch` backend, bodies read with `bytes_stream`, no redirect policy or connect timeout
 - Stand-ins that refuse at runtime: the local disk driver, `tokio::process`, and in the fork's `wasm/` folder crossterm's terminal and `symlink`
-- No request timeout (`Timeout` middleware): Tokio's timer reads a clock that panics on wasm32, and the Workers platform limits request time itself
+- No request, request-body or HTTP client timeouts: Tokio's timer reads a clock that panics on wasm32, and the Workers platform limits request time itself
+- No `lang/` directory: only translations embedded in the binary load
 - No `public/` static-file fallback (use Workers Static Assets), no SSE keep-alive, no TCP server
 
 On native targets the fork passes the framework's own CI checks: `cargo fmt --check`, `cargo clippy --workspace --all-targets --all-features -D warnings`, the library tests and the core, http and validation suites.
